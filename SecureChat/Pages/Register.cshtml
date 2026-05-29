@@ -1,0 +1,133 @@
+﻿@page
+@model SecureChat.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>📝 Регистрация в Secure Chat</h2>
+        
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-error">@Model.ErrorMessage</div>
+        }
+        
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Имя пользователя *</label>
+                <input type="text" id="username" name="username"
+                       class="form-control" value="@Model.Username" required minlength="3" maxlength="50" />
+                <small>От 3 до 50 символов</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email"
+                       class="form-control" value="@Model.Email" required />
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль *</label>
+                <input type="password" id="password" name="password"
+                       class="form-control" required minlength="6" />
+                <small>Минимум 6 символов</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Подтверждение пароля *</label>
+                <input type="password" id="confirmPassword" name="confirmPassword"
+                       class="form-control" required />
+            </div>
+            
+            <button type="submit" class="btn-primary">Зарегистрироваться</button>
+        </form>
+        
+        <div class="auth-footer">
+            Уже есть аккаунт? <a href="/Login">Войти</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Те же стили, что и для Login */
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-card {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+    .alert-error {
+        background: #fed7d7;
+        color: #c53030;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    small {
+        display: block;
+        color: #888;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+</style>

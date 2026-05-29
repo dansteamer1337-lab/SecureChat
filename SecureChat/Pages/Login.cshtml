@@ -1,0 +1,133 @@
+﻿@page
+@using SecureChat.Models
+@model SecureChat.Pages.LoginModel
+@{
+    ViewData["Title"] = "Вход в чат";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>🔐 Вход в Secure Chat</h2>
+        
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-error">@Model.ErrorMessage</div>
+        }
+        
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input type="text" id="username" name="username"
+                       class="form-control" required autofocus />
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password"
+                       class="form-control" required />
+            </div>
+            
+            <div class="form-group checkbox">
+                <label>
+                    <input type="checkbox" name="rememberMe" value="true" />
+                    Запомнить меня
+                </label>
+            </div>
+            
+            <button type="submit" class="btn-primary">Войти</button>
+        </form>
+        
+        <div class="auth-footer">
+            Нет аккаунта? <a href="/Register">Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-card {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+    .alert-error {
+        background: #fed7d7;
+        color: #c53030;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .checkbox {
+        display: flex;
+        align-items: center;
+    }
+
+        .checkbox label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .checkbox input {
+            margin-right: 8px;
+        }
+</style>
